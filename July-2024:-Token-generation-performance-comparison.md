@@ -110,3 +110,5 @@ The command line to generate the data was
 | 7B IQ4_NL  |   3.56 GiB | NEON       |       2 |      8.32 ± 0.01 |     13.54 ± 0.01 |  1.627  |
 |            |            |            |       4 |     15.89 ± 0.00 |     24.28 ± 0.29 |  1.528  |
 |            |            |            |       8 |     26.56 ± 0.36 |     29.87 ± 0.08 |  1.125  |
+
+Here gains are generally lower compared to PP due to TG performance being limited by memory bandwidth. Nevertheless, for some quants/architectures/threads the speedup is quite remarkable (e.g., almost a factor of 2 for `Q5_1` on `AVX2` with 2 threads).  

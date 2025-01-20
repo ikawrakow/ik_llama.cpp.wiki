@@ -64,4 +64,27 @@ To get a better idea how things have evolved since my [last comparison](https://
 
 ![zen4](https://github.com/user-attachments/assets/7a8ec932-b6c7-44c7-bd0c-53b472c0d85c)
 
+### AVX2 (Ryzen-5975WX)
+
+| model                 |       size |     test |   t/s (llama.cpp)    | t/s (ik_llama.cpp) |  Speedup |
+| --------------------- | ---------: | -------: | -------------------: | -----------------: | -------: |
+| F16                   |  14.96 GiB |    pp512 |         91.61 ± 0.24 |    152.65 ± 0.30   |  1.666   |
+| Q8_0                  |   7.95 GiB |    pp512 |        165.14 ± 0.42 |    251.75 ± 0.44   |  1.524   |
+| Q4_0                  |   4.35 GiB |    pp512 |        177.90 ± 0.33 |    283.89 ± 0.70   |  1.600   |
+| Q5_0                  |   5.22 GiB |    pp512 |        121.01 ± 0.27 |    266.92 ± 0.81   |  2.206   |
+| Q2_K - Small          |   2.78 GiB |    pp512 |        168.97 ± 0.18 |    290.18 ± 0.33   |  1.717   |
+| Q3_K - Small          |   3.41 GiB |    pp512 |        118.88 ± 0.29 |    267.69 ± 0.70   |  2.252   |
+| Q4_K - Small          |   4.36 GiB |    pp512 |        148.69 ± 0.26 |    291.90 ± 0.64   |  1.963   |
+| Q5_K - Small          |   5.21 GiB |    pp512 |        108.75 ± 0.23 |    273.59 ± 0.37   |  2.516   |
+| Q6_K                  |   6.14 GiB |    pp512 |        104.15 ± 0.24 |    264.83 ± 0.65   |  2.543   |
+| IQ2_XXS - 2.0625 bpw  |   2.23 GiB |    pp512 |         73.37 ± 0.20 |    224.84 ± 0.26   |  3.064   |
+| IQ2_XS - 2.3125 bpw   |   2.42 GiB |    pp512 |         68.90 ± 0.12 |    221.45 ± 0.57   |  3.214   |
+| IQ2_M - 2.7 bpw       |   2.74 GiB |    pp512 |         68.71 ± 0.17 |    221.95 ± 0.31   |  3.230   |
+| IQ3_XXS - 3.0625 bpw  |   3.04 GiB |    pp512 |         52.67 ± 0.16 |    211.67 ± 0.35   |  4.019   |
+| IQ3_S - 3.4375 bpw    |   3.42 GiB |    pp512 |         44.88 ± 0.12 |    230.03 ± 0.30   |  5.125   |
+| IQ4_XS - 4.25 bpw     |   4.13 GiB |    pp512 |        113.57 ± 0.18 |    265.45 ± 0.52   |  2.337   |
+| IQ4_NL - 4.5 bpw      |   4.35 GiB |    pp512 |        131.26 ± 0.25 |    247.19 ± 0.45   |  1.883   |
+
+Here the performance gains are slightly lower compared to `Zen4`. This is simply due to the fact that `llama.cpp` still mostly does not take advantage of `AVX512` features in its CPU back-end, and as a result `ik_llama.cpp` is relatively faster on `Zen4` compared to vanilla `AVX2`. I did not run the comparison on this CPU back in July 2024, so no performance evolution graph as the one in the `Zen4` section above.    
+
 
